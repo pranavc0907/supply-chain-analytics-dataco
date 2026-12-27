@@ -95,3 +95,13 @@ pip install -r requirements.txt
 - **Late-2017 basket-size shift:** Orders averaged `3.00` items/order through `2017-09`, then dropped to `1.02` items/order in `2017-10`–`2018-01`, cutting `2018-01` sales to `$298K`.
 - **Payment-to-status mapping:** Each payment type maps strictly to a distinct subset of order statuses in this dataset (e.g., all `CANCELED` and `SUSPECTED_FRAUD` rows are `TRANSFER`). Verify against real gateway logs before automating payment blocks.
 - **No cost/return breakdown:** Data ends `2018-01-31` and excludes carrier fees and product return flags.
+
+## 11. Future Scope — Turning This Into an End-to-End Prototype
+These upgrades are **planned next steps** (not implemented yet) to evolve this analytics project into a full working prototype as my skills grow:
+
+1. **Automated Data Pipeline (ETL):** Convert notebook cleaning steps into scheduled Python scripts that validate new CSV drops and load them directly into a MySQL/PostgreSQL database.
+2. **Normalized Database & API Layer:** Split `dataco_cleaned` into relational tables (`customers`, `products`, `orders`, `order_items`) and expose KPIs through a simple FastAPI backend.
+3. **Late-Delivery Risk Scoring (ML):** Add a leak-free classifier (starting with Logistic Regression, then tree-based models) to flag high-risk orders *before* dispatch, plus basic monthly demand forecasting.
+4. **Interactive Prototype App:** Build a live **Streamlit** web app (or auto-refreshed **Power BI Service** workspace) where managers can filter KPIs, test SLA scenarios (e.g., Same Day noon cutoff), and inspect risky `TRANSFER` orders in real time.
+5. **Data Quality Checks & Alerts:** Add automated checks for missing values, duplicate IDs, and sudden basket-size drops before refreshing dashboards.
+

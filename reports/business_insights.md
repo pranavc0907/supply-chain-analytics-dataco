@@ -62,3 +62,17 @@
 2. **Payment type ↔ order status pattern:** In this dataset, `TRANSFER` holds all `CANCELED`, `SUSPECTED_FRAUD`, `PENDING`, and `PROCESSING` orders; `DEBIT` holds all `COMPLETE` and `ON_HOLD`; `PAYMENT` holds all `PAYMENT_REVIEW` and `PENDING_PAYMENT`; `CASH` is 100% `CLOSED`. Real-world verification is required before deploying strict payment blocking rules.
 3. **Exposed ≠ Lost:** Revenue on late deliveries (`$18.08M`) represents orders *at risk* of customer dissatisfaction or refunds — not 100% lost revenue.
 4. **Static historical snapshot:** Data ends on `2018-01-31` and does not include product cost breakdown, carrier fees, or return/refund flags.
+
+---
+
+## 5. Future Scope — End-to-End Prototype Roadmap
+*Planned next steps (not implemented yet) to turn this static analysis into an interactive end-to-end prototype:*
+
+| Stage | Prototype Upgrade | Value Added |
+|---|---|---|
+| **1. Data Pipeline** | Automated Python ETL script loading validated data into MySQL/PostgreSQL | Eliminates manual notebook runs for new data drops |
+| **2. Backend & Schema** | Normalized relational tables (`customers`, `products`, `orders`, `order_items`) + lightweight FastAPI layer | Enables real-time KPI queries from apps and dashboards |
+| **3. Predictive Layer** | Pre-shipment late-delivery risk model & monthly demand forecasting | Flags risky orders *before* they ship instead of only reporting delays after |
+| **4. Frontend / App** | Interactive **Streamlit** app or auto-refreshed **Power BI Service** dashboard | Lets teams filter live metrics, review `TRANSFER` orders, and simulate SLA changes |
+| **5. Monitoring** | Automated data-quality checks & anomaly alerts (e.g., basket-size drops) | Catches data shifts like late 2017 immediately |
+
