@@ -7,6 +7,7 @@ A single, clean, portfolio-ready interactive Power BI dashboard built directly f
 |------|---------|
 | [`dax_measures.dax`](dax_measures.dax) | Copy-paste DAX formulas for the 5 KPI cards + 4 supporting measures |
 | [`dataco_theme.json`](dataco_theme.json) | Custom color theme matching the Matplotlib charts |
+| [`powerquery/dataco_cleaned.pq`](powerquery/dataco_cleaned.pq) | Power Query (M) loader: typed, column-trimmed import of `dataco_cleaned.csv` (use instead of the plain CSV import in step 1 if you want explicit types) |
 | `screenshots/` | Save your finished dashboard screenshot here as `dashboard_overview.png` |
 
 ---
