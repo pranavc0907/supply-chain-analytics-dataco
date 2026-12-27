@@ -1,0 +1,21 @@
+# Data files (large CSVs stay on your computer, not on GitHub)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Environment & Editor files
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.~lock.*
+~$*

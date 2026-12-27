@@ -1,0 +1,59 @@
+// ============================================================================
+// DataCo Supply Chain Performance — Simple Power BI DAX Measures
+// ============================================================================
+// Import: data/processed/dataco_cleaned.csv (single clean table: `dataco_cleaned`)
+// Create a blank table named `_Measures` (Home -> Enter Data) and add these.
+// ============================================================================
+
+// ---------- 5 CORE KPI CARDS ----------
+
+Total Sales =
+SUM(dataco_cleaned[order_item_total])
+
+Total Profit =
+SUM(dataco_cleaned[order_profit_per_order])
+
+Total Orders =
+DISTINCTCOUNT(dataco_cleaned[order_id])
+
+Average Order Value =
+DIVIDE([Total Sales], [Total Orders], 0)
+
+Late Delivery % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(dataco_cleaned[order_id]),
+        dataco_cleaned[is_deliverable] = 1,
+        dataco_cleaned[is_late] = 1
+    ),
+    CALCULATE(
+        DISTINCTCOUNT(dataco_cleaned[order_id]),
+        dataco_cleaned[is_deliverable] = 1
+    ),
+    0
+)
+
+
+// ---------- SUPPORTING MEASURES (OPTIONAL) ----------
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+Shipped Orders =
+CALCULATE(
+    DISTINCTCOUNT(dataco_cleaned[order_id]),
+    dataco_cleaned[is_deliverable] = 1
+)
+
+Late Orders =
+CALCULATE(
+    DISTINCTCOUNT(dataco_cleaned[order_id]),
+    dataco_cleaned[is_deliverable] = 1,
+    dataco_cleaned[is_late] = 1
+)
+
+Gross Loss =
+CALCULATE(
+    SUM(dataco_cleaned[order_profit_per_order]),
+    dataco_cleaned[is_loss] = 1
+)

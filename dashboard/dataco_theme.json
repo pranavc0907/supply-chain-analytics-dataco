@@ -1,0 +1,78 @@
+{
+  "name": "DataCo Supply Chain Executive",
+  "dataColors": [
+    "#1E3A5F",
+    "#2A9D8F",
+    "#E76F51",
+    "#E9C46A",
+    "#457B9D",
+    "#6D597A",
+    "#264653",
+    "#F4A261"
+  ],
+  "background": "#F4F6F9",
+  "foreground": "#1D2430",
+  "tableAccent": "#1E3A5F",
+  "good": "#2A9D8F",
+  "neutral": "#E9C46A",
+  "bad": "#C0392B",
+  "maximum": "#C0392B",
+  "center": "#F4A261",
+  "minimum": "#2A9D8F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#0F1E33"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 26,
+      "color": "#0F1E33"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#52606D"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1D2430"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#DDE3EA" } },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F4F6F9" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
